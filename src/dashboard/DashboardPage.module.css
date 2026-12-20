@@ -1,0 +1,42 @@
+.shell {
+  min-height: 100vh;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-5);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.account {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  color: var(--text-muted);
+}
+
+.signOut {
+  font: inherit;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--border-strong);
+  border-radius: calc(var(--radius) / 2);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.main {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: var(--space-5);
+}
