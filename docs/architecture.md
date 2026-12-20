@@ -46,7 +46,7 @@ All endpoints require the admin role. Dates are `yyyy-MM-dd` in the shop time zo
 |---|---|---|
 | GET | `/api/admin/reports/summary?from&to` | `{ range, timeZone, currency, current: Totals, previous: Totals }` where `Totals = { grossSales, refunds, netSales, paidOrders, refundedOrders, averageOrderValue }` |
 | GET | `/api/admin/reports/sales-by-day?from&to` | `{ range, timeZone, currency, days: [{ date, paidOrders, grossSales, refunds, netSales }] }` with one row per day, zeros included |
-| GET | `/api/admin/reports/top-products?from&to&by=netSales\|units&limit=10` | `{ range, items: [{ productId, sku, name, units, netSales, share }] }` |
+| GET | `/api/admin/reports/top-products?from&to&by=NetSales\|Units&limit=10` | `{ range, items: [{ productId, sku, name, units, netSales, share }] }` |
 | GET | `/api/admin/reports/orders-by-status?from&to` | `{ range, counts: [{ status, orders }] }` with every status listed, zeros included |
 | GET | `/api/admin/reports/low-stock?threshold=5` | `{ threshold, items: [{ productId, sku, name, category, stockOnHand, unitsSoldLast30Days }] }` |
 
