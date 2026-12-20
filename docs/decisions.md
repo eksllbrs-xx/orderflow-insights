@@ -34,6 +34,8 @@ Short records of the choices that shape this project: the context, the decision,
 
 **Consequences.** OrderFlow needs no CORS changes, and the Content-Security-Policy can restrict requests to `'self'`. Deployment is one container in front of the API.
 
+**Known limitation.** OrderFlow rate-limits sign-in per client IP address and does not read `X-Forwarded-For`, so behind this proxy every admin shares one sign-in limit (and one person guessing passwords can lock the others out for the window). nginx already sends `X-Forwarded-For`; the fix belongs in OrderFlow: enable its forwarded-headers middleware and trust only this proxy.
+
 ## ADR-005: Token in memory, backed by `sessionStorage`
 
 **Context.** OrderFlow issues 60-minute access tokens with no refresh tokens. Keeping the token only in memory signs the admin out on every page reload. `localStorage` keeps it across browser restarts and is readable by any script on the page.
