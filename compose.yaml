@@ -4,7 +4,7 @@
 #
 # OrderFlow is built straight from its GitHub repository, pinned to one commit so this stack
 # keeps working when OrderFlow changes. Bump the commit on purpose, after checking the reports API.
-x-orderflow: &orderflow https://github.com/eksllbrs-xx/orderflow-ecommerce-api.git#0194c23bf613d04eb5da347540331a140b37759b
+x-orderflow: &orderflow https://github.com/eksllbrs-xx/orderflow-ecommerce-api.git#a1eb76c2f7511401d92342859c172ee1f66f5a0b
 
 services:
   dashboard:
@@ -16,6 +16,10 @@ services:
       ORDERFLOW_API_URL: "http://api:8080"
     ports:
       - "${DASHBOARD_PORT:-8081}:8080"
+    networks:
+      default:
+        # A fixed address, so OrderFlow can trust the client address this nginx forwards (and no other).
+        ipv4_address: ${DASHBOARD_IP:-172.29.240.10}
 
   api:
     build:
@@ -36,9 +40,10 @@ services:
       SeedAdmin__Email: ${SEED_ADMIN_EMAIL:?set it in .env}
       SeedAdmin__Password: ${SEED_ADMIN_PASSWORD:?set it in .env}
       Reports__TimeZone: ${REPORTS_TIME_ZONE:-Asia/Manila}
-      # Sign-in requests allowed per minute per client address (OrderFlow's default: 10). Behind this
-      # dashboard's nginx every browser counts as one address (docs/decisions.md, ADR-004).
+      # Sign-in requests allowed per minute per client address (OrderFlow's default: 10).
       Auth__RateLimitPermitLimit: ${AUTH_RATE_LIMIT_PER_MINUTE:-10}
+      # Believe X-Forwarded-For only from the dashboard's nginx, so each browser gets its own limit (ADR-004).
+      ForwardedHeaders__TrustedProxies__0: ${DASHBOARD_IP:-172.29.240.10}
       Payments__BaseUrl: "http://fakepay:8080"
       Payments__ApiKey: ${FAKEPAY_API_KEY:?set it in .env}
       Payments__WebhookSecret: ${FAKEPAY_WEBHOOK_SECRET:?set it in .env}
@@ -118,3 +123,10 @@ services:
 
 volumes:
   mysql-data:
+
+networks:
+  default:
+    ipam:
+      config:
+        # Change both values in .env if this range is already used on your machine.
+        - subnet: ${STACK_SUBNET:-172.29.240.0/24}

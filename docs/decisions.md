@@ -34,7 +34,7 @@ Short records of the choices that shape this project: the context, the decision,
 
 **Consequences.** OrderFlow needs no CORS changes, and the Content-Security-Policy can restrict requests to `'self'`. Deployment is one container in front of the API.
 
-**Known limitation.** OrderFlow rate-limits sign-in per client IP address and does not read `X-Forwarded-For`, so behind this proxy every admin shares one sign-in limit (and one person guessing passwords can lock the others out for the window). nginx already sends `X-Forwarded-For`; the fix belongs in OrderFlow: enable its forwarded-headers middleware and trust only this proxy.
+**Client addresses.** OrderFlow rate-limits sign-in per client IP address. At first it saw only nginx's address, so every admin shared one sign-in limit, and one person guessing passwords could lock the others out for the window. Fixed in OrderFlow ([ADR-011](https://github.com/eksllbrs-xx/orderflow-ecommerce-api/blob/main/docs/decisions.md#adr-011-trust-x-forwarded-for-only-from-configured-proxies)): nginx gets a fixed address on the stack's network (`DASHBOARD_IP`), and OrderFlow believes `X-Forwarded-For` from that address only, using the last entry, which nginx wrote. Checked on the running stack with the default limit of 10: after 10 failed sign-ins from one machine, each sending a made-up `X-Forwarded-For`, the 11th got `429`, while a second client's sign-in still got its normal answer. With the previous OrderFlow version that second client got `429` too.
 
 ## ADR-005: Token in memory, backed by `sessionStorage`
 

@@ -9,7 +9,7 @@
 
 A sales dashboard for shop admins: how much the shop sold, whether that is going up or down, what sells, and what is about to run out. It is a React + TypeScript app on top of the admin reports API of [OrderFlow](https://github.com/eksllbrs-xx/orderflow-ecommerce-api), my ASP.NET Core e-commerce API, and it runs together with it from one `docker compose up`.
 
-> **Project status: complete.** Sign-in, date ranges, the four KPI cards, the sales chart with table and CSV, top products, orders by status and low stock, all tested with component tests and with end-to-end tests in a real browser against the real API. Known limitations are listed under [design decisions](#design-decisions-and-trade-offs).
+> **Project status: complete.** Sign-in, date ranges, the four KPI cards, the sales chart with table and CSV, top products, orders by status and low stock, all tested with component tests and with end-to-end tests in a real browser against the real API. Trade-offs are listed under [design decisions](#design-decisions-and-trade-offs).
 
 ![The dashboard in light mode, showing 30 days of generated demo data](docs/screenshots/dashboard-light.png)
 
@@ -174,6 +174,7 @@ All settings come from `.env` (git-ignored). `.env.example` lists them with safe
 | `FAKEPAY_API_KEY`, `FAKEPAY_WEBHOOK_SECRET` | `change-me…` | Shared by OrderFlow and FakePay (`openssl rand -hex 32`) |
 | `REPORTS_TIME_ZONE` | `Asia/Manila` | IANA time zone that decides which day a sale falls on |
 | `AUTH_RATE_LIMIT_PER_MINUTE` | `10` | OrderFlow's sign-in limit per client address; raise it only for a test stack |
+| `STACK_SUBNET`, `DASHBOARD_IP` | `172.29.240.0/24`, `172.29.240.10` | The stack's Docker network and nginx's fixed address on it, the one proxy OrderFlow trusts to report client addresses. Change both only if the range clashes with one on your machine |
 
 The dashboard itself has one setting: `ORDERFLOW_API_URL`, the address nginx (or the Vite dev server) forwards `/api` to. Compose sets it.
 
@@ -235,7 +236,7 @@ npx playwright install chromium             # once
 E2E_ADMIN_EMAIL=<SEED_ADMIN_EMAIL> E2E_ADMIN_PASSWORD=<SEED_ADMIN_PASSWORD> npm run e2e
 ```
 
-A run signs in about 8 times. OrderFlow allows 10 sign-ins a minute per address, and behind nginx every browser shares one, so wait a minute between runs, or set `AUTH_RATE_LIMIT_PER_MINUTE` higher in `.env` for a test stack (CI uses 100).
+A run signs in about 8 times. OrderFlow allows 10 sign-ins a minute per client address, and every test browser runs on the same machine, so it counts as one client: wait a minute between runs, or set `AUTH_RATE_LIMIT_PER_MINUTE` higher in `.env` for a test stack (CI uses 100).
 
 **CI** ([workflow](.github/workflows/ci.yml)) runs on every push and pull request, in two jobs:
 
@@ -273,7 +274,7 @@ The full reasoning is in [design decisions](docs/decisions.md). In short:
 - **Count in SQL, not in the browser** (ADR-001). The browser never sees individual orders. The cost is one new endpoint per report in OrderFlow, but those endpoints are small, tested and indexed.
 - **Payment day and refund day** (ADR-002). The figures for a past day never change, as in real bookkeeping. The trade-off: a refund can land in a later range than its sale, so a range's net sales can even be negative.
 - **Shop time zone, converted by MySQL** (ADR-003), so "Monday" means Monday in Manila for every admin, wherever their browser is.
-- **One origin through nginx** (ADR-004). No CORS, a tight CSP. **Known limitation:** OrderFlow rate-limits sign-in per client IP and does not read `X-Forwarded-For`, so behind this proxy all admins share one sign-in limit. The fix belongs in OrderFlow (trust only this proxy's forwarded header).
+- **One origin through nginx** (ADR-004). No CORS, a tight CSP. OrderFlow rate-limits sign-in per client address; it believes the address nginx forwards only because nginx has a fixed address that OrderFlow is told to trust ([OrderFlow ADR-011](https://github.com/eksllbrs-xx/orderflow-ecommerce-api/blob/main/docs/decisions.md#adr-011-trust-x-forwarded-for-only-from-configured-proxies)), so each admin has their own limit and a client cannot fake its address. The cost: the stack's Docker network needs a fixed range.
 - **Token in `sessionStorage`** (ADR-005). It survives a reload but not closing the tab, and is not shared across tabs. An httpOnly cookie would be safer against XSS, but OrderFlow issues bearer tokens, and the CSP is the main defence here.
 - **Runtime validation with Zod** (ADR-006). It costs a little bundle size, and catches a changed API before it draws wrong numbers.
 - **Demo data through the domain model** (ADR-007). Slower to generate than SQL inserts, but every order follows OrderFlow's real rules.
@@ -281,7 +282,6 @@ The full reasoning is in [design decisions](docs/decisions.md). In short:
 
 ## Future improvements
 
-- Fix the shared sign-in limit in OrderFlow: forwarded-headers middleware that trusts only the dashboard's proxy.
 - Sales by category, and a per-product trend when a product is clicked.
 - Refresh tokens, so a long session doesn't end in a forced sign-in.
 - A load test of the reports with many admins at once, and a much larger generated data set.
