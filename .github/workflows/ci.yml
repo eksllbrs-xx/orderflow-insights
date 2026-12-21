@@ -65,6 +65,15 @@ jobs:
           curl -fsS http://localhost:8081/api/auth/me -H "Authorization: Bearer $token" | jq -e '.role == "Admin"'
           curl -fsS http://localhost:8081/api/admin/reports/summary -H "Authorization: Bearer $token" | jq -e '.range.timeZone == "Asia/Manila"'
 
+      - name: Demo data through the compose profile, then the reports show sales
+        run: |
+          docker compose --profile demo run --rm --build demo-data
+          set -a; . ./.env; set +a
+          token=$(curl -fsS http://localhost:8081/api/auth/login -H 'Content-Type: application/json' \
+            -d "{\"email\":\"$SEED_ADMIN_EMAIL\",\"password\":\"$SEED_ADMIN_PASSWORD\"}" | jq -er .accessToken)
+          curl -fsS http://localhost:8081/api/admin/reports/summary -H "Authorization: Bearer $token" | jq -e '.current.paidOrders > 0'
+          curl -fsS "http://localhost:8081/api/admin/reports/top-products?by=Units" -H "Authorization: Bearer $token" | jq -e '.items | length > 0'
+
       - name: Logs on failure
         if: failure()
         run: docker compose logs --no-color --tail 200
