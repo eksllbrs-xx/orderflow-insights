@@ -74,7 +74,7 @@ It is for the admin of a small online shop in the Philippines: amounts are in pe
 | Charts | Recharts (loaded on demand) |
 | Build and lint | Vite 8, oxlint |
 | Unit and component tests | Vitest, Testing Library, jsdom, MSW (mocked HTTP) |
-| End-to-end tests | Playwright (Chromium), axe-core (WCAG 2.2 A/AA) |
+| End-to-end tests | Playwright (Chromium, Firefox, WebKit), axe-core (WCAG 2.2 A/AA) |
 | Serving | nginx (unprivileged image) with a Content-Security-Policy and security headers |
 | Backend | [OrderFlow](https://github.com/eksllbrs-xx/orderflow-ecommerce-api): ASP.NET Core 10, MySQL 8.4, Redis |
 | DevOps | Docker, Docker Compose, GitHub Actions |
@@ -226,22 +226,23 @@ Errors are RFC 9457 ProblemDetails: `400` for a bad range (start after end, more
 | Suite | Count | What it covers |
 |---|---|---|
 | Unit and component (Vitest) | **71 tests in 9 files** | Date presets and ranges, % change and its "—" rule, CSV escaping, formatting, the API client's error types, the sign-in redirect and session handling; the whole dashboard rendered with HTTP mocked by MSW using responses recorded from the real API: URL ranges, presets and the back button, custom-range validation, CSV contents, empty states, a failing panel isolated with retry, and a response that breaks the contract |
-| End-to-end (Playwright + axe) | **15 tests in 3 files** | A real Chromium against the real stack, nothing mocked: sign-in, wrong password, a customer refused, a revoked token, sign-out; the table's total equals the KPI card; presets, URLs and the back button; custom ranges; the CSV; ranking by units; the threshold kept after reload; WCAG 2.2 A/AA checks on every screen in light and dark mode, a phone-width check and a keyboard-only range change |
+| End-to-end (Playwright + axe) | **15 tests in 3 files, each run in Chromium, Firefox and WebKit** | Real browsers against the real stack, nothing mocked: sign-in, wrong password, a customer refused, a revoked token, sign-out; the table's total equals the KPI card; presets, URLs and the back button; custom ranges; the CSV; ranking by units; the threshold kept after reload; WCAG 2.2 A/AA checks on every screen in light and dark mode, a phone-width check and a keyboard-only range change |
 
 ```bash
 npm test                                    # unit and component tests
 
 # End-to-end: start the stack with demo data first
-npx playwright install chromium             # once
+npx playwright install chromium firefox webkit   # once
 E2E_ADMIN_EMAIL=<SEED_ADMIN_EMAIL> E2E_ADMIN_PASSWORD=<SEED_ADMIN_PASSWORD> npm run e2e
+# one browser only: npm run e2e -- --project=firefox
 ```
 
-A run signs in about 8 times. OrderFlow allows 10 sign-ins a minute per client address, and every test browser runs on the same machine, so it counts as one client: wait a minute between runs, or set `AUTH_RATE_LIMIT_PER_MINUTE` higher in `.env` for a test stack (CI uses 100).
+A run signs in about 8 times per browser. OrderFlow allows 10 sign-ins a minute per client address, and every test browser runs on the same machine, so it counts as one client: wait a minute between runs, or set `AUTH_RATE_LIMIT_PER_MINUTE` higher in `.env` for a test stack (CI uses 100).
 
 **CI** ([workflow](.github/workflows/ci.yml)) runs on every push and pull request, in two jobs:
 
 1. Lint, type-check, unit and component tests, production build.
-2. Builds the whole stack with Docker Compose, checks the security headers and the SPA fallback, signs in as the admin, loads the demo data, checks that the reports show sales, then runs the 15 Playwright tests against it. On failure it keeps the Playwright report and the container logs.
+2. Builds the whole stack with Docker Compose, checks the security headers and the SPA fallback, signs in as the admin, loads the demo data, checks that the reports show sales, then runs the 15 Playwright tests against it in Chromium, Firefox and WebKit (Safari's engine). On failure it keeps the Playwright report and the container logs.
 
 The report figures themselves are tested in OrderFlow, against a real MySQL database, including orders a minute either side of Manila midnight.
 
