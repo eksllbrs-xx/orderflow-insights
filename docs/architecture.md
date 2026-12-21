@@ -59,7 +59,7 @@ Errors: `400` ProblemDetails for a bad range (from after to, more than 366 days,
 | `order_history (To, AtUtc, OrderId)` | Paid / refunded events in a time range (summary, sales by day, top products) |
 | `orders (CreatedUtc)` | Orders by status for orders created in the range |
 
-Query plans and timings are checked with `EXPLAIN ANALYZE` on the demo data set during implementation and reported in the README.
+Query plans were checked with `EXPLAIN ANALYZE` on the demo data set when the reports were added; timings are in [performance](performance.md).
 
 ## 4. Data model used by the reports
 
@@ -109,7 +109,7 @@ orderflow-insights/
   e2e/            # Playwright specs (real browser, real API, axe checks)
   nginx/          # server config template (/api proxy) and security headers
   Dockerfile  compose.yaml  .env.example
-  docs/           # requirements, architecture, decisions
+  docs/           # requirements, architecture, decisions, performance, screenshots
 ```
 
 In OrderFlow, the new code goes in `src/OrderFlow.Api/Features/Reports/` (endpoints, queries, contracts), a migration for the indexes, `tests/OrderFlow.IntegrationTests/ReportTests.cs`, and `tools/OrderFlow.DemoData/` (the demo-data generator).
