@@ -81,6 +81,7 @@ function SalesTable({ days }: { days: SalesDay[] }) {
   return (
     <div className={`${table.wrap} ${table.scroll}`} tabIndex={0} role="region" aria-label="Sales by day table">
       <table className={table.table}>
+        <caption className="visually-hidden">Sales by day</caption>
         <thead>
           <tr>
             <th scope="col">Date</th>
