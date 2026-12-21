@@ -2,7 +2,7 @@
 
 A sales dashboard for shop admins, built on the reports API of [OrderFlow](https://github.com/eksllbrs-xx/orderflow-ecommerce-api). React 19 + TypeScript, served by nginx in front of the API.
 
-> **Work in progress.** Admin sign-in and the first sales figure work end to end against the real OrderFlow API. The charts and tables come next. This README will be completed with the full feature list, screenshots and design notes.
+> **Work in progress.** Sign-in, the date range, KPI cards, the sales chart (with table and CSV), top products, orders by status and low stock work against the real OrderFlow API. End-to-end tests come next; this README will then get the full feature list, screenshots and design notes.
 
 ## Run it
 
@@ -14,6 +14,14 @@ docker compose up --build
 ```
 
 Open http://localhost:8081 and sign in with `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD` from your `.env`.
+
+A new database is empty. To fill it with generated demo data (12 `DEMO-` products, about 1,400 orders over the last 120 days), start the stack with the `demo` profile once:
+
+```bash
+docker compose --profile demo up --build
+```
+
+The generator is OrderFlow's own tool; it only writes to this stack's MySQL and does nothing if demo data is already there.
 
 ## Develop
 

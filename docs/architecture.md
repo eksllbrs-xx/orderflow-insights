@@ -102,12 +102,12 @@ orderflow-insights/
     api/          # fetch client, Zod schemas, one hook per report
     auth/         # AuthProvider, RequireAdmin, SignInPage
     dashboard/    # DashboardPage and one folder per panel
-    components/   # DateRangePicker, Card, Skeleton, ErrorPanel, DataTable
-    lib/          # format.ts, dateRange.ts, csv.ts (pure, unit-tested)
-    styles/       # tokens.css (colours, spacing), global.css
+    components/   # DateRangePicker, Panel (loading / empty / error), shared table styles
+    lib/          # format.ts, dateRange.ts, change.ts, csv.ts (pure, unit-tested), chartColors.ts
+    styles/       # global.css (design tokens for light and dark)
   test/           # MSW handlers and test setup
   e2e/            # Playwright specs (real browser, real API, axe checks)
-  nginx/          # nginx.conf with the /api proxy and security headers
+  nginx/          # server config template (/api proxy) and security headers
   Dockerfile  compose.yaml  .env.example
   docs/           # requirements, architecture, decisions
 ```
@@ -119,7 +119,7 @@ In OrderFlow, the new code goes in `src/OrderFlow.Api/Features/Reports/` (endpoi
 | Step | Milestone | Done when | Example commits |
 |---|---|---|---|
 | 1 | **Report API in OrderFlow** (branch `feat/reports`) | Five endpoints, index migration, integration tests with hand-computed figures and time-zone edges, demo-data generator; OrderFlow's existing 150 tests still pass | `feat(reports): sales by day in the shop time zone` · `perf(reports): index status changes by time` |
-| 2 | **Dashboard skeleton** | Vite + strict TypeScript, ESLint, Vitest, sign-in with admin check and expiry handling, nginx + Compose running the whole stack, CI | `feat(auth): admin sign-in with redirect back` · `ci: lint, type-check and test` |
+| 2 | **Dashboard skeleton** | Vite + strict TypeScript, oxlint, Vitest, sign-in with admin check and expiry handling, nginx + Compose running the whole stack, CI | `feat(auth): admin sign-in with redirect back` · `ci: lint, type-check and test` |
 | 3 | **Panels** | Date range in the URL, KPI cards, sales chart with table and CSV, top products, orders by status, low stock; component tests with mocked HTTP | `feat(dashboard): KPI cards with change vs previous period` |
 | 4 | **End-to-end and quality** | Playwright tests against the real stack in CI, axe checks, measured bundle size and query timings | `test(e2e): admin sees sales for the chosen range` |
 | 5 | **Docs and review** | README with real screenshots of generated demo data, ADRs, review | `docs: write README` |

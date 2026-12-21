@@ -59,3 +59,12 @@ Short records of the choices that shape this project: the context, the decision,
 **Decision.** A small console tool in OrderFlow (`tools/OrderFlow.DemoData`) creates products and orders through the domain classes, passing a past "now" for each step, so every status change follows the real rules. It runs only with an explicit flag, refuses non-local databases, and marks its data as demo data (product SKUs start with `DEMO-`, customers use `@demo.invalid` emails).
 
 **Consequences.** Demo data is realistic and valid. README screenshots use it and say so. It is never run against a real shop.
+
+## ADR-008: Chart colours from a validated palette; the chart library loads on demand
+
+**Context.** Recharts made the bundle almost twice as large (135 → 255 KB gzipped), and colour is the easiest thing in a chart to get wrong for colour-blind readers and in dark mode.
+
+**Decision.** The two series (net sales, refunds) use the first two slots of a categorical palette checked with a colour-vision simulator on both the light and the dark surface; each scheme has its own selected values, not an automatic inversion. Every chart has a legend and a table view, and good/bad changes carry ▲/▼ as well as colour. The dashboard and the chart are split into chunks that load after sign-in and when the chart is drawn.
+
+**Consequences.** Sign-in needs about 132 KB gzipped of JavaScript; the dashboard adds about 9 KB and the chart about 115 KB, which loads while the cards and tables already show. The orange series is below 3:1 against white, which the legend and the table view make up for. Chart colours live in two places (CSS tokens for HTML, hex values for SVG attributes) and must be changed together.
+
