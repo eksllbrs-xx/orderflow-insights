@@ -36,6 +36,9 @@ services:
       SeedAdmin__Email: ${SEED_ADMIN_EMAIL:?set it in .env}
       SeedAdmin__Password: ${SEED_ADMIN_PASSWORD:?set it in .env}
       Reports__TimeZone: ${REPORTS_TIME_ZONE:-Asia/Manila}
+      # Sign-in requests allowed per minute per client address (OrderFlow's default: 10). Behind this
+      # dashboard's nginx every browser counts as one address (docs/decisions.md, ADR-004).
+      Auth__RateLimitPermitLimit: ${AUTH_RATE_LIMIT_PER_MINUTE:-10}
       Payments__BaseUrl: "http://fakepay:8080"
       Payments__ApiKey: ${FAKEPAY_API_KEY:?set it in .env}
       Payments__WebhookSecret: ${FAKEPAY_WEBHOOK_SECRET:?set it in .env}
