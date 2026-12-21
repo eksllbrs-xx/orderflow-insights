@@ -2,7 +2,7 @@
 
 A sales dashboard for shop admins, built on the reports API of [OrderFlow](https://github.com/eksllbrs-xx/orderflow-ecommerce-api). React 19 + TypeScript, served by nginx in front of the API.
 
-> **Work in progress.** Sign-in, the date range, KPI cards, the sales chart (with table and CSV), top products, orders by status and low stock work against the real OrderFlow API. End-to-end tests come next; this README will then get the full feature list, screenshots and design notes.
+> **Work in progress.** The dashboard is feature-complete and tested end to end against the real OrderFlow API. This README will next get the full feature list, screenshots and design notes.
 
 ## Run it
 
@@ -34,11 +34,26 @@ npm test             # Vitest + Testing Library, API mocked with MSW
 npm run lint && npm run typecheck && npm run build
 ```
 
+## End-to-end tests
+
+Playwright drives a real Chromium against the running stack (nothing mocked), and axe checks every screen
+against WCAG 2.2 A/AA in light and dark mode. Start the stack with demo data first, then:
+
+```bash
+npx playwright install chromium   # once
+E2E_ADMIN_EMAIL=<SEED_ADMIN_EMAIL> E2E_ADMIN_PASSWORD=<SEED_ADMIN_PASSWORD> npm run e2e
+```
+
+A run signs in about 8 times. OrderFlow allows 10 sign-ins a minute per address, and behind nginx every
+browser shares one, so wait a minute between runs, or set `AUTH_RATE_LIMIT_PER_MINUTE` higher in `.env`
+for a test stack (CI uses 100).
+
 ## Docs
 
 - [Requirements](docs/requirements.md)
 - [Architecture](docs/architecture.md)
 - [Design decisions](docs/decisions.md)
+- [Performance measurements](docs/performance.md)
 
 ## License
 
