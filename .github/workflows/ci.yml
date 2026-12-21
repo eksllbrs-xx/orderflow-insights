@@ -23,9 +23,9 @@ jobs:
       - run: npm test
       - run: npm run build
 
-  # Builds the whole stack from compose.yaml (OrderFlow from its pinned GitHub commit) and signs in
-  # through the dashboard's nginx, the same way the browser does.
-  stack-smoke-test:
+  # Builds the whole stack from compose.yaml (OrderFlow from its pinned GitHub commit), checks it over
+  # HTTP, fills it with demo data, then runs the Playwright end-to-end and accessibility tests against it.
+  stack-and-e2e:
     runs-on: ubuntu-latest
     needs: check
     steps:
@@ -41,6 +41,8 @@ jobs:
             echo "SEED_ADMIN_PASSWORD=$(openssl rand -hex 12)Aa1!"
             echo "FAKEPAY_API_KEY=$(openssl rand -hex 32)"
             echo "FAKEPAY_WEBHOOK_SECRET=$(openssl rand -hex 32)"
+            # The suite signs in more than OrderFlow's default 10 times a minute allows from one address.
+            echo "AUTH_RATE_LIMIT_PER_MINUTE=100"
           } > .env
 
       - name: Start the stack
@@ -73,6 +75,29 @@ jobs:
             -d "{\"email\":\"$SEED_ADMIN_EMAIL\",\"password\":\"$SEED_ADMIN_PASSWORD\"}" | jq -er .accessToken)
           curl -fsS http://localhost:8081/api/admin/reports/summary -H "Authorization: Bearer $token" | jq -e '.current.paidOrders > 0'
           curl -fsS "http://localhost:8081/api/admin/reports/top-products?by=Units" -H "Authorization: Bearer $token" | jq -e '.items | length > 0'
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Install Chromium for Playwright
+        run: npx playwright install --with-deps chromium
+
+      - name: End-to-end and accessibility tests (Playwright + axe)
+        run: |
+          set -a; . ./.env; set +a
+          E2E_ADMIN_EMAIL="$SEED_ADMIN_EMAIL" E2E_ADMIN_PASSWORD="$SEED_ADMIN_PASSWORD" npm run e2e
+
+      - name: Playwright report
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7
 
       - name: Logs on failure
         if: failure()
