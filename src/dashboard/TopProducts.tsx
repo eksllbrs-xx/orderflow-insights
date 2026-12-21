@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { TOP_PRODUCTS_ORDERS, type TopProductsOrder } from '../api/reports'
 import { useTopProducts } from '../api/useReports'
 import { Panel } from '../components/Panel'
+import { ScrollArea } from '../components/ScrollArea'
 import table from '../components/Table.module.css'
 import type { DateRange } from '../lib/dateRange'
 import { formatCount, formatPeso, formatShare } from '../lib/format'
@@ -32,7 +33,7 @@ export function TopProducts({ range }: { range: DateRange }) {
       }
     >
       {(data) => (
-        <div className={table.wrap}>
+        <ScrollArea label="Top products table">
           <table className={table.table}>
             <caption className="visually-hidden">Top products by {LABELS[data.by].toLowerCase()}</caption>
             <thead>
@@ -57,7 +58,7 @@ export function TopProducts({ range }: { range: DateRange }) {
               ))}
             </tbody>
           </table>
-        </div>
+        </ScrollArea>
       )}
     </Panel>
   )

@@ -18,12 +18,20 @@ for (const colorScheme of ['light', 'dark'] as const) {
       await expect(page.getByRole('table', { name: /Top products/ })).toBeVisible()
       expect(await accessibilityViolations(page)).toEqual([])
 
-      await page.getByRole('region', { name: 'Sales by day' }).getByRole('button', { name: 'Table' }).click()
+      await page.getByRole('region', { name: 'Sales by day', exact: true }).getByRole('button', { name: 'Table' }).click()
       await page.getByRole('button', { name: /Date range/ }).click()
       expect(await accessibilityViolations(page)).toEqual([])
     })
   })
 }
+
+test('on a phone, where tables scroll sideways, every scrolling area can be reached by keyboard', async ({ signedIn: page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/')
+  await expect(page.getByRole('table', { name: /Top products/ })).toBeVisible()
+  await expect(page.getByRole('table', { name: /Products with/ })).toBeVisible()
+  expect(await accessibilityViolations(page)).toEqual([])
+})
 
 test('the date range can be changed with the keyboard alone', async ({ signedIn: page }) => {
   await page.goto('/')

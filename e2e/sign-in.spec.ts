@@ -16,7 +16,7 @@ test('a signed-out admin is sent to sign-in and comes back to the view they open
 
   await expect(page).toHaveURL('/?from=2026-12-01&to=2026-12-07')
   await expect(page.getByRole('button', { name: /Date range/ })).toContainText('1 – 7 Dec 2026')
-  await expect(page.getByRole('region', { name: 'Sales totals' })).toContainText('Net sales')
+  await expect(page.getByRole('region', { name: 'Sales totals', exact: true })).toContainText('Net sales')
 
   await page.getByRole('button', { name: 'Sign out' }).click()
   await expect(page).toHaveURL(/\/sign-in/)
@@ -42,7 +42,7 @@ test('a customer account is refused', async ({ page, request }) => {
 
 test('a token OrderFlow no longer accepts ends the session with a notice', async ({ signedIn: page }) => {
   await page.goto('/')
-  await expect(page.getByRole('region', { name: 'Sales totals' })).toContainText('₱')
+  await expect(page.getByRole('region', { name: 'Sales totals', exact: true })).toContainText('₱')
 
   // Swap in a token OrderFlow never issued, as if it had been revoked, then reload.
   await page.evaluate(() => {

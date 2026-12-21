@@ -5,6 +5,7 @@ import { Panel, Skeleton } from '../components/Panel'
 import { downloadCsv, toCsv, type CsvColumn } from '../lib/csv'
 import type { DateRange } from '../lib/dateRange'
 import { formatCount, formatDate, formatPeso, formatRange } from '../lib/format'
+import { ScrollArea } from '../components/ScrollArea'
 import table from '../components/Table.module.css'
 import panels from './Panels.module.css'
 import styles from './SalesChart.module.css'
@@ -79,7 +80,7 @@ function SalesTable({ days }: { days: SalesDay[] }) {
     { paidOrders: 0, grossSales: 0, refunds: 0, netSales: 0 },
   )
   return (
-    <div className={`${table.wrap} ${table.scroll}`} tabIndex={0} role="region" aria-label="Sales by day table">
+    <ScrollArea label="Sales by day table" className={table.scroll}>
       <table className={table.table}>
         <caption className="visually-hidden">Sales by day</caption>
         <thead>
@@ -112,6 +113,6 @@ function SalesTable({ days }: { days: SalesDay[] }) {
           </tr>
         </tfoot>
       </table>
-    </div>
+    </ScrollArea>
   )
 }

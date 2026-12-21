@@ -2,6 +2,7 @@ import { useEffect, useId, useState } from 'react'
 import { MAX_LOW_STOCK_THRESHOLD } from '../api/reports'
 import { useLowStock } from '../api/useReports'
 import { Panel } from '../components/Panel'
+import { ScrollArea } from '../components/ScrollArea'
 import table from '../components/Table.module.css'
 import { formatCount } from '../lib/format'
 import styles from './Panels.module.css'
@@ -62,7 +63,7 @@ export function LowStock({ threshold, onThresholdChange }: Props) {
       }
     >
       {(data) => (
-        <div className={table.wrap}>
+        <ScrollArea label="Low stock table">
           <table className={table.table}>
             <caption className="visually-hidden">Products with {data.threshold} or fewer in stock</caption>
             <thead>
@@ -98,7 +99,7 @@ export function LowStock({ threshold, onThresholdChange }: Props) {
               ))}
             </tbody>
           </table>
-        </div>
+        </ScrollArea>
       )}
     </Panel>
   )
