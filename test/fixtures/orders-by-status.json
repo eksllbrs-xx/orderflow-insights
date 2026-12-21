@@ -1,0 +1,44 @@
+{
+  "range": {
+    "from": "2026-11-21",
+    "to": "2026-12-20",
+    "days": 30,
+    "timeZone": "Asia/Manila",
+    "currency": "PHP"
+  },
+  "totalOrders": 423,
+  "counts": [
+    {
+      "status": "PendingPayment",
+      "orders": 0
+    },
+    {
+      "status": "Paid",
+      "orders": 12
+    },
+    {
+      "status": "Shipped",
+      "orders": 40
+    },
+    {
+      "status": "Delivered",
+      "orders": 251
+    },
+    {
+      "status": "Cancelled",
+      "orders": 31
+    },
+    {
+      "status": "Expired",
+      "orders": 36
+    },
+    {
+      "status": "PaymentFailed",
+      "orders": 24
+    },
+    {
+      "status": "Refunded",
+      "orders": 29
+    }
+  ]
+}

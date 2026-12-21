@@ -1,0 +1,14 @@
+{
+  "threshold": 0,
+  "timeZone": "Asia/Manila",
+  "items": [
+    {
+      "productId": "01a026d9-4b59-7de6-803c-cab6d380b17f",
+      "sku": "DEMO-PEN-01",
+      "name": "Gel pen set (5)",
+      "category": "Stationery",
+      "stockOnHand": 0,
+      "unitsSoldLast30Days": 88
+    }
+  ]
+}

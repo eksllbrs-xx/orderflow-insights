@@ -27,6 +27,7 @@
 
 .signOut {
   font: inherit;
+  white-space: nowrap;
   padding: 0.35rem 0.8rem;
   border: 1px solid var(--border-strong);
   border-radius: calc(var(--radius) / 2);
@@ -39,4 +40,45 @@
   max-width: 80rem;
   margin: 0 auto;
   padding: var(--space-5);
+}
+
+.main {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+}
+
+.zone {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.notice {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius);
+  background: var(--info-bg);
+  color: var(--info-text);
+}
+
+.grid {
+  display: grid;
+  /* Chart across the top, then two columns: top products | status above low stock. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.column {
+  display: grid;
+  gap: var(--space-5);
+  align-content: start;
+  min-width: 0;
 }

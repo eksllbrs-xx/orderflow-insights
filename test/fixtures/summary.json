@@ -1,0 +1,32 @@
+{
+  "range": {
+    "from": "2026-11-21",
+    "to": "2026-12-20",
+    "days": 30,
+    "timeZone": "Asia/Manila",
+    "currency": "PHP"
+  },
+  "previousRange": {
+    "from": "2026-10-22",
+    "to": "2026-11-20",
+    "days": 30,
+    "timeZone": "Asia/Manila",
+    "currency": "PHP"
+  },
+  "current": {
+    "grossSales": 471059.50,
+    "refunds": 32126.50,
+    "netSales": 438933.00,
+    "paidOrders": 332,
+    "refundedOrders": 29,
+    "averageOrderValue": 1418.85
+  },
+  "previous": {
+    "grossSales": 381029.00,
+    "refunds": 13290.00,
+    "netSales": 367739.00,
+    "paidOrders": 299,
+    "refundedOrders": 14,
+    "averageOrderValue": 1274.34
+  }
+}

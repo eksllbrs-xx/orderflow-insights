@@ -1,0 +1,38 @@
+{
+  "threshold": 5,
+  "timeZone": "Asia/Manila",
+  "items": [
+    {
+      "productId": "01a026d9-4b59-7de6-803c-cab6d380b17f",
+      "sku": "DEMO-PEN-01",
+      "name": "Gel pen set (5)",
+      "category": "Stationery",
+      "stockOnHand": 0,
+      "unitsSoldLast30Days": 88
+    },
+    {
+      "productId": "01a026d9-4b59-7bf5-9e29-68c033ce0654",
+      "sku": "DEMO-LAMP-01",
+      "name": "LED desk lamp",
+      "category": "Home",
+      "stockOnHand": 2,
+      "unitsSoldLast30Days": 29
+    },
+    {
+      "productId": "01a026d9-4b59-73bc-94a8-65af560187e7",
+      "sku": "DEMO-HOODIE-01",
+      "name": "Zip hoodie",
+      "category": "Clothing",
+      "stockOnHand": 3,
+      "unitsSoldLast30Days": 38
+    },
+    {
+      "productId": "01a026d9-4b59-786c-85e4-28646035eb78",
+      "sku": "DEMO-TUMBLER-01",
+      "name": "Insulated tumbler 500 ml",
+      "category": "Kitchen",
+      "stockOnHand": 4,
+      "unitsSoldLast30Days": 61
+    }
+  ]
+}

@@ -1,0 +1,221 @@
+{
+  "range": {
+    "from": "2026-11-21",
+    "to": "2026-12-20",
+    "days": 30,
+    "timeZone": "Asia/Manila",
+    "currency": "PHP"
+  },
+  "days": [
+    {
+      "date": "2026-11-21",
+      "paidOrders": 13,
+      "grossSales": 21411.00,
+      "refunds": 0.00,
+      "netSales": 21411.00
+    },
+    {
+      "date": "2026-11-22",
+      "paidOrders": 16,
+      "grossSales": 27904.50,
+      "refunds": 0.00,
+      "netSales": 27904.50
+    },
+    {
+      "date": "2026-11-23",
+      "paidOrders": 11,
+      "grossSales": 27553.50,
+      "refunds": 4244.00,
+      "netSales": 23309.50
+    },
+    {
+      "date": "2026-11-24",
+      "paidOrders": 10,
+      "grossSales": 9004.50,
+      "refunds": 0.00,
+      "netSales": 9004.50
+    },
+    {
+      "date": "2026-11-25",
+      "paidOrders": 9,
+      "grossSales": 13859.50,
+      "refunds": 1545.00,
+      "netSales": 12314.50
+    },
+    {
+      "date": "2026-11-26",
+      "paidOrders": 4,
+      "grossSales": 12018.50,
+      "refunds": 0.00,
+      "netSales": 12018.50
+    },
+    {
+      "date": "2026-11-27",
+      "paidOrders": 11,
+      "grossSales": 17086.00,
+      "refunds": 1799.00,
+      "netSales": 15287.00
+    },
+    {
+      "date": "2026-11-28",
+      "paidOrders": 11,
+      "grossSales": 20696.50,
+      "refunds": 0.00,
+      "netSales": 20696.50
+    },
+    {
+      "date": "2026-11-29",
+      "paidOrders": 10,
+      "grossSales": 12361.50,
+      "refunds": 0.00,
+      "netSales": 12361.50
+    },
+    {
+      "date": "2026-11-30",
+      "paidOrders": 10,
+      "grossSales": 15663.00,
+      "refunds": 1587.00,
+      "netSales": 14076.00
+    },
+    {
+      "date": "2026-12-01",
+      "paidOrders": 11,
+      "grossSales": 17079.50,
+      "refunds": 3702.00,
+      "netSales": 13377.50
+    },
+    {
+      "date": "2026-12-02",
+      "paidOrders": 9,
+      "grossSales": 8150.50,
+      "refunds": 0.00,
+      "netSales": 8150.50
+    },
+    {
+      "date": "2026-12-03",
+      "paidOrders": 11,
+      "grossSales": 19066.00,
+      "refunds": 3098.00,
+      "netSales": 15968.00
+    },
+    {
+      "date": "2026-12-04",
+      "paidOrders": 7,
+      "grossSales": 5728.00,
+      "refunds": 499.00,
+      "netSales": 5229.00
+    },
+    {
+      "date": "2026-12-05",
+      "paidOrders": 17,
+      "grossSales": 29883.50,
+      "refunds": 0.00,
+      "netSales": 29883.50
+    },
+    {
+      "date": "2026-12-06",
+      "paidOrders": 10,
+      "grossSales": 19766.50,
+      "refunds": 399.00,
+      "netSales": 19367.50
+    },
+    {
+      "date": "2026-12-07",
+      "paidOrders": 11,
+      "grossSales": 10205.50,
+      "refunds": 899.00,
+      "netSales": 9306.50
+    },
+    {
+      "date": "2026-12-08",
+      "paidOrders": 12,
+      "grossSales": 17822.50,
+      "refunds": 0.00,
+      "netSales": 17822.50
+    },
+    {
+      "date": "2026-12-09",
+      "paidOrders": 9,
+      "grossSales": 5046.50,
+      "refunds": 0.00,
+      "netSales": 5046.50
+    },
+    {
+      "date": "2026-12-10",
+      "paidOrders": 9,
+      "grossSales": 11268.50,
+      "refunds": 459.00,
+      "netSales": 10809.50
+    },
+    {
+      "date": "2026-12-11",
+      "paidOrders": 8,
+      "grossSales": 5289.50,
+      "refunds": 0.00,
+      "netSales": 5289.50
+    },
+    {
+      "date": "2026-12-12",
+      "paidOrders": 13,
+      "grossSales": 16224.00,
+      "refunds": 0.00,
+      "netSales": 16224.00
+    },
+    {
+      "date": "2026-12-13",
+      "paidOrders": 11,
+      "grossSales": 18234.50,
+      "refunds": 1094.00,
+      "netSales": 17140.50
+    },
+    {
+      "date": "2026-12-14",
+      "paidOrders": 10,
+      "grossSales": 14948.00,
+      "refunds": 189.00,
+      "netSales": 14759.00
+    },
+    {
+      "date": "2026-12-15",
+      "paidOrders": 14,
+      "grossSales": 21653.50,
+      "refunds": 4434.00,
+      "netSales": 17219.50
+    },
+    {
+      "date": "2026-12-16",
+      "paidOrders": 9,
+      "grossSales": 5985.50,
+      "refunds": 2185.50,
+      "netSales": 3800.00
+    },
+    {
+      "date": "2026-12-17",
+      "paidOrders": 16,
+      "grossSales": 17480.00,
+      "refunds": 599.00,
+      "netSales": 16881.00
+    },
+    {
+      "date": "2026-12-18",
+      "paidOrders": 16,
+      "grossSales": 19202.00,
+      "refunds": 998.00,
+      "netSales": 18204.00
+    },
+    {
+      "date": "2026-12-19",
+      "paidOrders": 10,
+      "grossSales": 21417.50,
+      "refunds": 0.00,
+      "netSales": 21417.50
+    },
+    {
+      "date": "2026-12-20",
+      "paidOrders": 14,
+      "grossSales": 9049.50,
+      "refunds": 4396.00,
+      "netSales": 4653.50
+    }
+  ]
+}

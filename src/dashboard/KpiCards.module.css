@@ -1,0 +1,61 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: var(--space-4);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: var(--space-4) var(--space-5);
+}
+
+.label {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.value {
+  margin: var(--space-1) 0;
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.change {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.versus {
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.good {
+  color: var(--up);
+}
+
+.bad {
+  color: var(--down);
+}
+
+.neutral {
+  color: var(--text-muted);
+}
+
+.refreshing {
+  opacity: 0.55;
+}
+
+.error {
+  padding: var(--space-4);
+  border-radius: var(--radius);
+  background: var(--danger-bg);
+  color: var(--danger-text);
+}

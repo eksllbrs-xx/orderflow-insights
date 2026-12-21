@@ -1,0 +1,92 @@
+{
+  "range": {
+    "from": "2026-11-21",
+    "to": "2026-12-20",
+    "days": 30,
+    "timeZone": "Asia/Manila",
+    "currency": "PHP"
+  },
+  "by": "Units",
+  "items": [
+    {
+      "productId": "01a026d9-4b59-7de6-803c-cab6d380b17f",
+      "sku": "DEMO-PEN-01",
+      "name": "Gel pen set (5)",
+      "units": 91,
+      "netSales": 13559.00,
+      "share": 0.0309
+    },
+    {
+      "productId": "01a026d9-4b59-7873-bc44-f0e2753cad66",
+      "sku": "DEMO-NOTE-01",
+      "name": "A5 dotted notebook",
+      "units": 89,
+      "netSales": 16821.00,
+      "share": 0.0383
+    },
+    {
+      "productId": "01a026d9-4b59-734a-90ba-f71cee8b77c2",
+      "sku": "DEMO-MUG-01",
+      "name": "Stoneware coffee mug",
+      "units": 74,
+      "netSales": 25863.00,
+      "share": 0.0589
+    },
+    {
+      "productId": "01a026d9-4b59-786c-85e4-28646035eb78",
+      "sku": "DEMO-TUMBLER-01",
+      "name": "Insulated tumbler 500 ml",
+      "units": 65,
+      "netSales": 58435.00,
+      "share": 0.1331
+    },
+    {
+      "productId": "01a026d9-4b59-7400-bb9d-4399229b3193",
+      "sku": "DEMO-BAG-01",
+      "name": "Canvas tote bag",
+      "units": 58,
+      "netSales": 34742.00,
+      "share": 0.0792
+    },
+    {
+      "productId": "01a026d9-4b59-76b9-ab00-28405ae9d21f",
+      "sku": "DEMO-TEE-01",
+      "name": "Cotton T-shirt",
+      "units": 57,
+      "netSales": 28443.00,
+      "share": 0.0648
+    },
+    {
+      "productId": "01a026d9-4b59-79a4-bb72-bc3c174ee52a",
+      "sku": "DEMO-CAP-01",
+      "name": "Baseball cap",
+      "units": 42,
+      "netSales": 16758.00,
+      "share": 0.0382
+    },
+    {
+      "productId": "01a026d9-4b59-73bc-94a8-65af560187e7",
+      "sku": "DEMO-HOODIE-01",
+      "name": "Zip hoodie",
+      "units": 40,
+      "netSales": 51960.00,
+      "share": 0.1184
+    },
+    {
+      "productId": "01a026d9-4b59-70bd-a539-69cb27246d5e",
+      "sku": "DEMO-PLANT-01",
+      "name": "Ceramic plant pot",
+      "units": 38,
+      "netSales": 17442.00,
+      "share": 0.0397
+    },
+    {
+      "productId": "01a026d9-4b59-7739-8ef4-ae82a8a6764f",
+      "sku": "DEMO-PACK-01",
+      "name": "Laptop backpack",
+      "units": 31,
+      "netSales": 77469.00,
+      "share": 0.1765
+    }
+  ]
+}

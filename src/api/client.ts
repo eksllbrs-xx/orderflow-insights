@@ -81,9 +81,14 @@ async function toError(response: Response, hadToken: boolean): Promise<ApiError>
   let title = response.statusText || `HTTP ${response.status}`
   let detail: string | undefined
   try {
-    const problem = (await response.json()) as { title?: unknown; detail?: unknown }
+    const problem = (await response.json()) as { title?: unknown; detail?: unknown; errors?: unknown }
     if (typeof problem.title === 'string') title = problem.title
     if (typeof problem.detail === 'string') detail = problem.detail
+    // Validation problems (400) list their messages per field instead of a detail.
+    else if (problem.errors && typeof problem.errors === 'object') {
+      const messages = Object.values(problem.errors).flat().filter((m): m is string => typeof m === 'string')
+      if (messages.length > 0) detail = messages.join(' ')
+    }
   } catch {
     // Not a JSON body (e.g. a proxy error page): keep the status text.
   }

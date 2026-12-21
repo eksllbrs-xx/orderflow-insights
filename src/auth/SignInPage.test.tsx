@@ -22,8 +22,7 @@ describe('sign-in', () => {
 
     await signIn(user, ADMIN.email, ADMIN.password)
 
-    expect(await screen.findByText(/Net sales from 21 Nov 2026 to 20 Dec 2026 \(Asia\/Manila\)/)).toBeInTheDocument()
-    expect(screen.getByText('₱122,500.50')).toBeInTheDocument()
+    expect(await screen.findByText('₱438,933.00')).toBeInTheDocument() // net sales in the recorded summary
     expect(screen.getByText('Shop Admin')).toBeInTheDocument()
     expect(router.state.location.pathname + router.state.location.search).toBe('/?from=2026-12-01&to=2026-12-07')
   })
@@ -68,11 +67,11 @@ describe('session', () => {
   it('survives a reload, and signing out clears it', async () => {
     const first = renderApp('/sign-in')
     await signIn(first.user, ADMIN.email, ADMIN.password)
-    await screen.findByText('₱122,500.50')
+    await screen.findByText('₱438,933.00')
     first.unmount()
 
     const second = renderApp('/')
-    expect(await screen.findByText('₱122,500.50')).toBeInTheDocument()
+    expect(await screen.findByText('₱438,933.00')).toBeInTheDocument()
 
     await second.user.click(screen.getByRole('button', { name: 'Sign out' }))
 
@@ -88,15 +87,15 @@ describe('session', () => {
       expiresAt: Date.now() + 3_600_000,
       user: { id: '0193f4b2-0000-7000-8000-000000000001', email: ADMIN.email, fullName: 'Shop Admin', role: 'Admin' },
     })
-    const { router, user } = renderApp('/?from=2026-12-02')
+    const { router, user } = renderApp('/?from=2026-12-02&to=2026-12-08')
 
     expect(await screen.findByRole('status')).toHaveTextContent('Your session ended. Sign in again to continue where you were.')
-    expect(router.state.location.search).toBe(`?next=${encodeURIComponent('/?from=2026-12-02')}`)
+    expect(router.state.location.search).toBe(`?next=${encodeURIComponent('/?from=2026-12-02&to=2026-12-08')}`)
     expect(sessionStorage.length).toBe(0)
 
     await signIn(user, ADMIN.email, ADMIN.password)
 
-    expect(await screen.findByText('₱122,500.50')).toBeInTheDocument()
-    expect(router.state.location.pathname + router.state.location.search).toBe('/?from=2026-12-02')
+    expect(await screen.findByText('₱438,933.00')).toBeInTheDocument()
+    expect(router.state.location.pathname + router.state.location.search).toBe('/?from=2026-12-02&to=2026-12-08')
   })
 })

@@ -1,0 +1,124 @@
+.root {
+  position: relative;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font: inherit;
+  font-weight: 500;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border-strong);
+  border-radius: 0.5rem;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.preset {
+  color: var(--text-muted);
+}
+
+.chevron {
+  margin-left: var(--space-1);
+  font-size: 0.75rem;
+}
+
+.panel {
+  position: absolute;
+  z-index: 10;
+  top: calc(100% + var(--space-1));
+  left: 0;
+  width: 17rem;
+  padding: var(--space-2) 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 16%);
+}
+
+.presets {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.presets button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: var(--space-2);
+  font: inherit;
+  padding: var(--space-2) var(--space-4);
+  border: 0;
+  background: none;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Hover is a ghost wash; selection is the check. */
+.presets button:hover {
+  background: var(--bg);
+}
+
+.presets button[aria-pressed='true'] {
+  font-weight: 600;
+}
+
+.check {
+  width: 1rem;
+  font-weight: 700;
+}
+
+.custom {
+  margin-top: var(--space-2);
+  padding: var(--space-3) var(--space-4) var(--space-2);
+  border-top: 1px solid var(--border);
+}
+
+.customTitle {
+  margin: 0 0 var(--space-2);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.fields {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.fields label {
+  display: grid;
+  gap: 2px;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.fields input {
+  font: inherit;
+  color: var(--text);
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--border-strong);
+  border-radius: 0.375rem;
+  background: var(--surface);
+}
+
+.error {
+  margin: var(--space-2) 0 0;
+  font-size: 0.8125rem;
+  color: var(--down);
+}
+
+.apply {
+  margin-top: var(--space-3);
+  font: inherit;
+  font-weight: 600;
+  padding: var(--space-1) var(--space-4);
+  border: 0;
+  border-radius: 0.5rem;
+  background: var(--accent);
+  color: var(--on-accent);
+  cursor: pointer;
+}
