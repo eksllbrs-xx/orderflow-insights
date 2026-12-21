@@ -56,6 +56,37 @@ services:
     ports:
       - "127.0.0.1:${FAKEPAY_PORT:-8090}:8080"
 
+  # Optional: fills the database with generated demo data (12 DEMO- products, ~1,400 orders over
+  # 120 days) so the panels have something to show. Run once with:  docker compose --profile demo up --build
+  # It refuses any database but this stack's own MySQL, and writes nothing if demo data is already there.
+  demo-data:
+    profiles: [demo]
+    build:
+      context: *orderflow
+      dockerfile_inline: |
+        FROM mcr.microsoft.com/dotnet/sdk:10.0
+        WORKDIR /source
+        COPY . .
+        RUN dotnet publish tools/OrderFlow.DemoData -c Release -o /app
+        WORKDIR /app
+        ENTRYPOINT ["bash", "-c"]
+    depends_on:
+      api:
+        condition: service_started
+    environment:
+      ConnectionStrings__OrderFlowDb: "Server=mysql;Port=3306;Database=${MYSQL_DATABASE:-orderflow};User=${MYSQL_USER:-orderflow};Password=${MYSQL_PASSWORD:?set it in .env}"
+      Reports__TimeZone: ${REPORTS_TIME_ZONE:-Asia/Manila}
+    # Waits until OrderFlow is ready (its migrations have run), then writes the data. Exit code 1 means
+    # "already has demo data", which is fine on a second run.
+    command:
+      - |
+        until curl -fsS -o /dev/null http://api:8080/health/ready; do echo "waiting for OrderFlow..."; sleep 3; done
+        dotnet OrderFlow.DemoData.dll --yes-write-demo-data --allow-host mysql
+        code=$$?
+        if [ $$code -eq 1 ]; then exit 0; fi
+        exit $$code
+    restart: "no"
+
   mysql:
     image: mysql:8.4
     environment:
